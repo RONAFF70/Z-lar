@@ -1,0 +1,1073 @@
+/*
+  Z-Lar | Folha de estilo única do site (css/estilo.css)
+  Fase 2: CSS puro, pensado primeiro para o celular (mobile-first).
+  Layout inspirado em sites de inspeção predial, com a identidade da Z-Lar
+  (azul-petróleo e laranja) e uma marca d'água de planta baixa.
+
+  Índice
+  1. Design system (variáveis)
+  2. Base e marca d'água
+  3. Cabeçalho e menu
+  4. Estrutura do conteúdo
+  5. Faixa principal (hero) e faixa de título
+  6. Seções da página inicial
+  7. Cards e grades
+  8. Etapas numeradas
+  9. Perguntas frequentes
+  10. Botões
+  11. Avisos
+  12. Formulários
+  13. Tabelas
+  14. Calendário (agenda.html)
+  15. Rodapé
+  16. Telas maiores (a partir de 768 px)
+*/
+
+/* 1. Design system ------------------------------------------------------ */
+:root {
+  /* Cores: azul-petróleo transmite confiança técnica; laranja destaca ações e avisos */
+  --cor-primaria: #0f4c5c;          /* azul-petróleo */
+  --cor-primaria-escura: #0a3540;
+  --cor-primaria-clara: #e6f0f2;
+  --cor-destaque: #c2410c;          /* laranja escuro: contraste AA com texto branco */
+  --cor-destaque-escura: #9a3412;
+  --cor-destaque-clara: #fff4ec;
+  --cor-destaque-viva: #fdba74;     /* laranja claro: só sobre fundos escuros */
+  --cor-texto: #1f2933;
+  --cor-texto-suave: #52606d;
+  --cor-fundo: #f7f9fa;
+  --cor-superficie: #ffffff;
+  --cor-borda: #d9e2ec;
+  --cor-dourado: #d4af37;           /* dourado do nome da marca */
+  --dourado-degrade: linear-gradient(180deg, #f8e7a1 0%, #e2c160 45%, #c49a2c 100%);
+
+  /* Tipografia: fontes do sistema no texto; Poppins só no nome da marca */
+  --fonte: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  --fonte-marca: "Poppins", var(--fonte);
+  --texto-base: 1rem;               /* 16 px */
+  --texto-pequeno: 0.875rem;
+  --titulo-1: 1.875rem;
+  --titulo-2: 1.5rem;
+  --titulo-3: 1.125rem;
+
+  /* Espaçamento: escala de 8 px */
+  --espaco-1: 0.25rem;  /* 4 px */
+  --espaco-2: 0.5rem;   /* 8 px */
+  --espaco-3: 1rem;     /* 16 px */
+  --espaco-4: 1.5rem;   /* 24 px */
+  --espaco-5: 2rem;     /* 32 px */
+  --espaco-6: 3rem;     /* 48 px */
+  --espaco-7: 4rem;     /* 64 px */
+
+  --raio: 8px;
+  --sombra: 0 2px 8px rgba(15, 76, 92, 0.08);
+  --largura-maxima: 1080px;
+  /* Recuo lateral que centraliza o conteúdo sem precisar de uma div extra */
+  --recuo-lateral: max(var(--espaco-3), calc((100% - var(--largura-maxima)) / 2));
+}
+
+/* 2. Base e marca d'água ------------------------------------------------- */
+/*
+  Fonte da marca (Poppins), guardada na pasta fontes/ do próprio site.
+  Assim ela funciona mesmo sem internet, por exemplo na apresentação.
+*/
+@font-face {
+  font-family: "Poppins";
+  src: url("../fontes/poppins-bold.woff") format("woff");
+  font-weight: 700;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Poppins";
+  src: url("../fontes/poppins-medium.woff") format("woff");
+  font-weight: 500;
+  font-display: swap;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  font-family: var(--fonte);
+  font-size: var(--texto-base);
+  line-height: 1.6;
+  color: var(--cor-texto);
+  background-color: var(--cor-fundo);
+  /* Marca d'água: planta baixa bem suave, fixa no fundo de todas as páginas */
+  background-image: url("../img/planta-escura.svg");
+  background-repeat: no-repeat;
+  background-position: right -120px bottom -80px;
+  background-size: 640px;
+  background-attachment: fixed;
+}
+
+h1,
+h2,
+h3 {
+  line-height: 1.25;
+  color: var(--cor-primaria-escura);
+}
+
+h1 {
+  font-size: var(--titulo-1);
+  margin: 0 0 var(--espaco-3);
+}
+
+h2 {
+  font-size: var(--titulo-2);
+  margin: 0 0 var(--espaco-3);
+}
+
+h3 {
+  font-size: var(--titulo-3);
+  margin: var(--espaco-4) 0 var(--espaco-2);
+}
+
+p {
+  margin: 0 0 var(--espaco-3);
+}
+
+a {
+  color: var(--cor-primaria);
+}
+
+a:hover {
+  color: var(--cor-destaque);
+}
+
+/* Contorno visível para quem navega pelo teclado */
+a:focus-visible,
+button:focus-visible,
+summary:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 3px solid var(--cor-destaque);
+  outline-offset: 2px;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+}
+
+ul,
+ol {
+  padding-left: var(--espaco-4);
+  margin: 0 0 var(--espaco-3);
+}
+
+li {
+  margin-bottom: var(--espaco-2);
+}
+
+small {
+  color: var(--cor-texto-suave);
+}
+
+/* Palavra destacada dentro de um título */
+.destaque {
+  color: var(--cor-destaque);
+}
+
+/* Texto pequeno em maiúsculas acima dos títulos */
+.sobretitulo {
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--cor-destaque);
+  margin-bottom: var(--espaco-2);
+}
+
+/* 3. Cabeçalho e menu ---------------------------------------------------- */
+header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background-color: var(--cor-primaria-escura);
+  color: #ffffff;
+  padding: var(--espaco-3);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+}
+
+/* Logotipo e nome da empresa */
+.marca {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--espaco-3);
+  color: #ffffff;
+  text-decoration: none;
+  margin-bottom: var(--espaco-2);
+}
+
+.marca:hover {
+  color: #ffffff;
+}
+
+.marca img {
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  /* Contorno sutil para o logo se destacar do fundo escuro do cabeçalho */
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.25);
+}
+
+.marca-texto {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.1;
+}
+
+.marca-nome {
+  font-family: var(--fonte-marca);
+  font-size: 1.75rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  /* Cor de reserva, caso o navegador não aceite texto com degradê */
+  color: var(--cor-dourado);
+  /* Texto dourado com degradê: o fundo é recortado no formato das letras */
+  background-image: var(--dourado-degrade);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.marca-sub {
+  font-family: var(--fonte-marca);
+  font-weight: 500;
+  font-size: 0.6875rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: #c9d6dc;
+  margin-top: 4px;
+  padding-top: 4px;
+  /* Filete dourado entre o nome e a descrição */
+  border-top: 1px solid rgba(212, 175, 55, 0.45);
+}
+
+header nav ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--espaco-2) var(--espaco-4);
+}
+
+header nav li {
+  margin: 0;
+}
+
+header nav a {
+  color: #ffffff;
+  text-decoration: none;
+  font-weight: 600;
+  padding: var(--espaco-1) 0;
+  border-bottom: 2px solid transparent;
+}
+
+header nav a:hover,
+header nav a[aria-current="page"] {
+  color: #ffffff;
+  border-bottom-color: var(--cor-destaque-viva);
+}
+
+/* 4. Estrutura do conteúdo ----------------------------------------------- */
+/*
+  As páginas internas usam cartões brancos centralizados.
+  A página inicial usa seções de largura total (.secao, .hero, .chamada).
+*/
+main > section:not(.secao):not(.hero):not(.chamada),
+main > form,
+main > p,
+main > .duas-colunas {
+  max-width: var(--largura-maxima);
+  margin-left: auto;
+  margin-right: auto;
+}
+
+main > p {
+  padding: 0 var(--espaco-3);
+}
+
+/* Parágrafo logo abaixo da faixa de título (ex.: "Data escolhida") */
+.faixa-titulo + p {
+  margin-top: var(--espaco-4);
+}
+
+main > section:not(.secao):not(.hero):not(.chamada),
+main > form > section,
+.duas-colunas > section {
+  background-color: rgba(255, 255, 255, 0.94);
+  border: 1px solid var(--cor-borda);
+  border-radius: var(--raio);
+  box-shadow: var(--sombra);
+  padding: var(--espaco-3);
+  margin-bottom: var(--espaco-4);
+}
+
+main > section:not(.secao):not(.hero):not(.chamada):first-of-type,
+main > form:first-of-type,
+main > .duas-colunas {
+  margin-top: var(--espaco-4);
+}
+
+main > form > section {
+  margin-left: var(--espaco-3);
+  margin-right: var(--espaco-3);
+}
+
+main > form > p {
+  padding: 0 var(--espaco-3);
+}
+
+/* 5. Faixa principal (hero) e faixa de título ---------------------------- */
+.hero,
+.faixa-titulo {
+  color: #ffffff;
+  background-color: var(--cor-primaria);
+  padding-left: var(--recuo-lateral);
+  padding-right: var(--recuo-lateral);
+  /*
+    Duas camadas de fundo: a primeira da lista fica por cima.
+    Em cima, a marca d'água clara da planta baixa; embaixo, o degradê azul-petróleo.
+  */
+  background-repeat: no-repeat, no-repeat;
+  background-image:
+    url("../img/planta-clara.svg"),
+    linear-gradient(120deg, var(--cor-primaria-escura) 0%, var(--cor-primaria) 100%);
+  background-position: right -60px center, center;
+  background-size: 520px, cover;
+}
+
+.hero {
+  padding-top: var(--espaco-7);
+  padding-bottom: var(--espaco-7);
+}
+
+.hero h1 {
+  color: #ffffff;
+  font-size: 2.125rem;
+  max-width: 40rem;
+}
+
+.hero .destaque,
+.faixa-escura .destaque,
+.chamada .destaque {
+  color: var(--cor-destaque-viva);
+}
+
+.hero .sobretitulo,
+.faixa-titulo .sobretitulo,
+.faixa-escura .sobretitulo {
+  color: var(--cor-destaque-viva);
+}
+
+.hero-texto {
+  font-size: 1.125rem;
+  max-width: 36rem;
+  color: #dbe7eb;
+}
+
+.hero-acoes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--espaco-3);
+  margin: var(--espaco-4) 0;
+}
+
+.hero-lista {
+  list-style: none;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--espaco-2) var(--espaco-4);
+  color: #dbe7eb;
+  font-size: var(--texto-pequeno);
+}
+
+.hero-lista li::before,
+.lista-check li::before {
+  content: "✓";
+  color: var(--cor-destaque-viva);
+  font-weight: 700;
+  margin-right: var(--espaco-2);
+}
+
+.faixa-titulo {
+  padding-top: var(--espaco-5);
+  padding-bottom: var(--espaco-5);
+}
+
+.faixa-titulo h1 {
+  color: #ffffff;
+  margin: 0;
+}
+
+/* 6. Seções da página inicial -------------------------------------------- */
+.secao {
+  padding: var(--espaco-6) var(--recuo-lateral);
+}
+
+.secao-clara {
+  background-color: rgba(230, 240, 242, 0.85);
+}
+
+.secao h2,
+.chamada h2 {
+  font-size: 1.75rem;
+}
+
+.secao-intro {
+  max-width: 44rem;
+  color: var(--cor-texto-suave);
+  margin-bottom: var(--espaco-5);
+}
+
+.nota {
+  margin-top: var(--espaco-4);
+  color: var(--cor-texto-suave);
+  font-size: var(--texto-pequeno);
+}
+
+/* Seção de fundo escuro ("Por que prevenir") */
+.faixa-escura {
+  background-color: var(--cor-primaria-escura);
+  color: #dbe7eb;
+}
+
+.faixa-escura h2 {
+  color: #ffffff;
+}
+
+.lista-check {
+  list-style: none;
+  padding: var(--espaco-4);
+  background-color: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: var(--raio);
+}
+
+.lista-check li {
+  margin-bottom: var(--espaco-3);
+}
+
+/* Faixa final de chamada */
+.chamada {
+  text-align: center;
+  color: #ffffff;
+  background-color: var(--cor-destaque-escura);
+  padding: var(--espaco-6) var(--recuo-lateral);
+}
+
+.chamada h2 {
+  color: #ffffff;
+}
+
+.chamada .botao {
+  background-color: #ffffff;
+  color: var(--cor-destaque-escura);
+}
+
+.chamada .botao:hover {
+  background-color: var(--cor-destaque-clara);
+  color: var(--cor-destaque-escura);
+}
+
+/* 7. Cards e grades ------------------------------------------------------ */
+.grade {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--espaco-3);
+}
+
+.card {
+  background-color: var(--cor-superficie);
+  border: 1px solid var(--cor-borda);
+  border-radius: var(--raio);
+  box-shadow: var(--sombra);
+  padding: var(--espaco-4);
+}
+
+.card h3 {
+  margin-top: 0;
+}
+
+.card p {
+  margin-bottom: 0;
+  color: var(--cor-texto-suave);
+  font-size: var(--texto-pequeno);
+}
+
+/* Card de sinal de alerta: faixa laranja à esquerda */
+.card-alerta {
+  border-left: 4px solid var(--cor-destaque);
+}
+
+/* Card com ícone */
+.card-icone {
+  text-align: center;
+}
+
+.icone {
+  width: 48px;
+  height: 48px;
+  padding: 10px;
+  border-radius: 50%;
+  background-color: var(--cor-primaria-clara);
+  fill: none;
+  stroke: var(--cor-primaria);
+  stroke-width: 1.75;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.card-icone h3 {
+  margin-top: var(--espaco-3);
+}
+
+/* 8. Etapas numeradas ---------------------------------------------------- */
+.etapas {
+  list-style: none;
+  padding: 0;
+  counter-reset: etapa;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--espaco-3);
+}
+
+.etapas li {
+  counter-increment: etapa;
+  position: relative;
+  margin: 0;
+  background-color: var(--cor-superficie);
+  border: 1px solid var(--cor-borda);
+  border-radius: var(--raio);
+  box-shadow: var(--sombra);
+  padding: var(--espaco-4);
+  padding-top: var(--espaco-6);
+}
+
+/* O número de cada etapa é gerado pelo próprio CSS */
+.etapas li::before {
+  content: counter(etapa, decimal-leading-zero);
+  position: absolute;
+  top: var(--espaco-3);
+  left: var(--espaco-4);
+  font-size: 1.5rem;
+  font-weight: 800;
+  color: var(--cor-destaque);
+}
+
+.etapas h3 {
+  margin-top: 0;
+}
+
+.etapas p {
+  margin: 0;
+  color: var(--cor-texto-suave);
+  font-size: var(--texto-pequeno);
+}
+
+/* 9. Perguntas frequentes ------------------------------------------------ */
+.perguntas {
+  max-width: 48rem;
+}
+
+details {
+  background-color: var(--cor-superficie);
+  border: 1px solid var(--cor-borda);
+  border-radius: var(--raio);
+  margin-bottom: var(--espaco-2);
+}
+
+summary {
+  cursor: pointer;
+  font-weight: 700;
+  color: var(--cor-primaria-escura);
+  padding: var(--espaco-3) var(--espaco-4);
+}
+
+details[open] summary {
+  border-bottom: 1px solid var(--cor-borda);
+}
+
+details p {
+  margin: 0;
+  padding: var(--espaco-3) var(--espaco-4);
+  color: var(--cor-texto-suave);
+}
+
+/* 10. Botões ------------------------------------------------------------- */
+button,
+.botao {
+  display: inline-block;
+  background-color: var(--cor-destaque);
+  color: #ffffff;
+  font-family: inherit;
+  font-size: var(--texto-base);
+  font-weight: 700;
+  text-decoration: none;
+  border: 2px solid transparent;
+  border-radius: var(--raio);
+  padding: 0.875rem var(--espaco-4);
+  cursor: pointer;
+}
+
+button:hover,
+.botao:hover {
+  background-color: var(--cor-destaque-escura);
+  color: #ffffff;
+}
+
+/* Botão de contorno, para fundos escuros */
+.botao-secundario {
+  background-color: transparent;
+  border-color: rgba(255, 255, 255, 0.7);
+}
+
+.botao-secundario:hover {
+  background-color: rgba(255, 255, 255, 0.12);
+}
+
+/* Botão fixo no canto inferior da tela */
+.botao-flutuante {
+  position: fixed;
+  right: var(--espaco-3);
+  bottom: var(--espaco-3);
+  z-index: 20;
+  background-color: var(--cor-destaque);
+  color: #ffffff;
+  font-weight: 700;
+  text-decoration: none;
+  border-radius: 999px;
+  padding: 0.75rem 1.25rem;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25);
+}
+
+.botao-flutuante:hover {
+  background-color: var(--cor-destaque-escura);
+  color: #ffffff;
+}
+
+/*
+  Telas de login (entrar.html e admin-login.html): cartão estreito e centralizado.
+  O seletor repete os :not() da seção 4 para ter a mesma força e poder vencer a largura padrão.
+*/
+main > section.cartao-login:not(.secao):not(.hero):not(.chamada) {
+  max-width: 30rem;
+}
+
+/* Painel do administrador (admin.html) */
+.indicador strong {
+  display: block;
+  font-family: var(--fonte-marca);
+  font-size: 2rem;
+  line-height: 1.2;
+  color: var(--cor-primaria);
+}
+
+/* Etiqueta de situação dentro das tabelas */
+.status {
+  display: inline-block;
+  padding: 2px 10px;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  background-color: var(--cor-primaria-clara);
+  color: var(--cor-primaria-escura);
+  white-space: nowrap;
+}
+
+.status-alerta {
+  background-color: var(--cor-destaque-clara);
+  color: var(--cor-destaque-escura);
+}
+
+/* Botão menor, usado dentro de tabelas */
+.botao-pequeno {
+  padding: 0.375rem 0.75rem;
+  font-size: var(--texto-pequeno);
+}
+
+td form {
+  margin: 0;
+}
+
+/* 11. Avisos ------------------------------------------------------------- */
+.aviso,
+#aviso-prazo {
+  background-color: var(--cor-destaque-clara);
+  border-left: 4px solid var(--cor-destaque);
+  border-radius: var(--raio);
+  padding: var(--espaco-3);
+}
+
+/* 12. Formulários -------------------------------------------------------- */
+label {
+  font-weight: 600;
+}
+
+input[type="text"],
+input[type="email"],
+input[type="tel"],
+input[type="password"],
+input[type="date"],
+input[type="file"],
+select,
+textarea {
+  width: 100%;
+  max-width: 28rem;
+  font-family: inherit;
+  font-size: var(--texto-base);
+  color: var(--cor-texto);
+  background-color: var(--cor-superficie);
+  border: 1px solid var(--cor-texto-suave);
+  border-radius: var(--raio);
+  padding: var(--espaco-2) var(--espaco-3);
+  margin-top: var(--espaco-1);
+}
+
+input[readonly],
+textarea[readonly] {
+  background-color: var(--cor-fundo);
+}
+
+input[type="checkbox"],
+input[type="radio"] {
+  width: 1.125rem;
+  height: 1.125rem;
+  margin-right: var(--espaco-2);
+  vertical-align: middle;
+  accent-color: var(--cor-primaria);
+}
+
+/* Rótulo ao lado de caixas de seleção e botões de opção */
+input[type="checkbox"] + label,
+input[type="radio"] + label {
+  font-weight: 400;
+}
+
+/* Campo de senha com o botão de olho dentro (criado por js/comum.js) */
+.campo-senha {
+  position: relative;
+  display: block;
+  max-width: 28rem;
+}
+
+.campo-senha input {
+  padding-right: 3rem;
+}
+
+.botao-olho {
+  position: absolute;
+  right: 4px;
+  top: calc(50% + 2px);
+  transform: translateY(-50%);
+  display: flex;
+  background-color: transparent;
+  color: var(--cor-primaria);
+  border: none;
+  border-radius: 6px;
+  padding: 6px;
+}
+
+.botao-olho:hover {
+  background-color: var(--cor-primaria-clara);
+  color: var(--cor-primaria-escura);
+}
+
+.botao-olho svg {
+  width: 22px;
+  height: 22px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* Mensagens de erro da validação (criadas por js/comum.js) */
+.mensagem-erro {
+  color: var(--cor-destaque-escura);
+  font-size: var(--texto-pequeno);
+  font-weight: 600;
+  margin: var(--espaco-1) 0 0;
+}
+
+.mensagem-erro::before {
+  content: "⚠ ";
+}
+
+input[aria-invalid="true"] {
+  border: 2px solid var(--cor-destaque-escura);
+}
+
+fieldset {
+  border: 1px solid var(--cor-borda);
+  border-radius: var(--raio);
+  padding: var(--espaco-3) var(--espaco-4);
+  margin: 0 0 var(--espaco-4);
+}
+
+legend {
+  font-weight: 700;
+  color: var(--cor-primaria-escura);
+  padding: 0 var(--espaco-2);
+}
+
+/* 13. Tabelas ------------------------------------------------------------ */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-bottom: var(--espaco-3);
+  font-size: var(--texto-pequeno);
+  background-color: var(--cor-superficie);
+}
+
+/* No celular, tabelas largas rolam para o lado em vez de estourar a tela */
+table:not(.calendario) {
+  display: block;
+  overflow-x: auto;
+}
+
+caption {
+  text-align: left;
+  font-weight: 700;
+  color: var(--cor-primaria-escura);
+  padding-bottom: var(--espaco-2);
+}
+
+th,
+td {
+  border: 1px solid var(--cor-borda);
+  padding: var(--espaco-2);
+  text-align: left;
+  vertical-align: top;
+}
+
+th {
+  background-color: var(--cor-primaria-clara);
+  color: var(--cor-primaria-escura);
+}
+
+/* 14. Calendário (agenda.html) ------------------------------------------- */
+.calendario th,
+.calendario td {
+  text-align: center;
+  width: 14.28%;
+  height: 4.5rem;
+  vertical-align: middle;
+  padding: 2px;
+  font-size: 0.75rem;
+}
+
+.calendario td a {
+  display: block;
+  height: 100%;
+  padding: var(--espaco-2) var(--espaco-1);
+  border-radius: 4px;
+  background-color: var(--cor-primaria-clara);
+  color: var(--cor-primaria-escura);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.calendario td a:hover {
+  background-color: var(--cor-primaria);
+  color: #ffffff;
+}
+
+.calendario .lotado {
+  background-color: var(--cor-destaque-clara);
+  color: var(--cor-destaque-escura);
+}
+
+.calendario .feriado,
+.calendario .fim-de-semana {
+  background-color: var(--cor-fundo);
+  color: var(--cor-texto-suave);
+}
+
+/* 15. Rodapé ------------------------------------------------------------- */
+footer {
+  background-color: var(--cor-primaria-escura);
+  color: #c9d6dc;
+  padding: var(--espaco-6) var(--recuo-lateral) var(--espaco-4);
+  font-size: var(--texto-pequeno);
+}
+
+.rodape-colunas {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--espaco-4);
+}
+
+.rodape-marca {
+  display: flex;
+  align-items: center;
+  gap: var(--espaco-2);
+  font-family: var(--fonte-marca);
+  font-size: 1.5rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: var(--cor-dourado);
+  margin-bottom: var(--espaco-2);
+}
+
+.rodape-titulo {
+  font-weight: 700;
+  color: #ffffff;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  font-size: 0.75rem;
+}
+
+footer ul {
+  list-style: none;
+  padding: 0;
+}
+
+footer a {
+  color: #ffffff;
+}
+
+footer a:hover {
+  color: var(--cor-destaque-viva);
+}
+
+.rodape-final {
+  border-top: 1px solid rgba(255, 255, 255, 0.15);
+  margin: var(--espaco-4) 0 0;
+  padding-top: var(--espaco-3);
+  text-align: center;
+}
+
+footer small {
+  color: #9fb3bb;
+}
+
+/* 16. Telas maiores (a partir de 768 px) --------------------------------- */
+@media (min-width: 768px) {
+  header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: var(--espaco-3) var(--recuo-lateral);
+  }
+
+  .marca {
+    margin-bottom: 0;
+  }
+
+  .marca img {
+    width: 52px;
+    height: 52px;
+    border-radius: 12px;
+  }
+
+  .marca-nome {
+    font-size: 2.125rem;
+  }
+
+  h1 {
+    font-size: 2.25rem;
+  }
+
+  .hero h1 {
+    font-size: 3rem;
+  }
+
+  .hero,
+  .faixa-titulo {
+    background-size: 640px, cover;
+    background-position: right 4% center, center;
+  }
+
+  .secao {
+    padding-top: var(--espaco-7);
+    padding-bottom: var(--espaco-7);
+  }
+
+  .secao h2,
+  .chamada h2 {
+    font-size: 2.125rem;
+  }
+
+  .grade-3 {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .grade-4 {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .grade-5 {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .etapas {
+    grid-template-columns: repeat(5, 1fr);
+  }
+
+  .rodape-colunas {
+    grid-template-columns: 2fr 1fr 1fr;
+  }
+
+  /* Duas colunas lado a lado (conta.html e "Por que prevenir") */
+  .duas-colunas {
+    display: flex;
+    gap: var(--espaco-5);
+    align-items: flex-start;
+  }
+
+  .duas-colunas > * {
+    flex: 1;
+  }
+
+  main > section:not(.secao):not(.hero):not(.chamada),
+  main > form > section,
+  .duas-colunas > section {
+    padding: var(--espaco-4);
+  }
+
+  main > .duas-colunas,
+  main > form > section {
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  table {
+    font-size: var(--texto-base);
+  }
+
+  table:not(.calendario) {
+    display: table;
+  }
+
+  .calendario th,
+  .calendario td {
+    padding: var(--espaco-1);
+    font-size: var(--texto-pequeno);
+  }
+}
+
+@media (min-width: 1024px) {
+  .grade-4 {
+    grid-template-columns: repeat(4, 1fr);
+  }
+
+  .grade-5 {
+    grid-template-columns: repeat(5, 1fr);
+  }
+}

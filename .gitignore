@@ -1,0 +1,31 @@
+# Z-Lar | .gitignore
+# Lista o que o Git NÃO deve guardar nem enviar para o GitHub.
+# Cada linha é um arquivo, uma pasta (terminada em /) ou um padrão (* = qualquer texto).
+
+# 1. Laudo real: tem dados de uma vistoria verdadeira. Fica só no computador.
+docs/referencias/laudo-de-vistoria.pdf
+/laudo-de-vistoria.pdf
+
+# 2. Sobra antiga na raiz: cópia do QR Code que já está em frontend/img/qr-code.png
+/qr code.png
+
+# 3. Backups do comando "BKP": ficam só no computador. O histórico do Git já
+#    guarda uma versão completa do projeto a cada commit.
+backup-z-lar-*.md
+
+# 4. Senhas, chaves e tokens (regra 4 do Git). Valem a partir da fase de backend.
+.env
+.env.*
+*.key
+*.pem
+
+# 5. Pastas geradas automaticamente (React e backend). São recriadas com "npm install".
+node_modules/
+dist/
+build/
+
+# 6. Arquivos do sistema e dos programas, sem relação com o projeto
+Thumbs.db
+desktop.ini
+.DS_Store
+docs/obsidian/Z-Lar/.obsidian/workspace.json

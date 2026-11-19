@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<!--
+  Z-Lar | Entrar (entrar.html)
+  Login do cliente para acessar a área do cliente (RF20).
+  Fase 1 e 2: o formulário só leva à área do cliente; nenhuma senha é verificada.
+  Fase de JavaScript: validação dos campos. Fase de backend (aula 21): login real e seguro.
+-->
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Entrar | Z-Lar</title>
+  <meta name="description" content="Entre na sua conta Z-Lar para ver seus agendamentos e baixar os laudos das vistorias.">
+  <link rel="icon" href="img/logo-z-lar.svg" type="image/svg+xml">
+  <!-- Estilos: primeiro o comum a todas as páginas, depois o desta página -->
+  <link rel="stylesheet" href="css/comum.css">
+  <link rel="stylesheet" href="css/login.css">
+  <!-- JavaScript: "defer" executa depois que a página carrega -->
+  <script src="js/comum.js" defer></script>
+  <script src="js/login.js" defer></script>
+</head>
+<body>
+
+  <header>
+    <a href="index.html" class="marca">
+      <img src="img/logo-z-lar.svg" alt="" width="48" height="48">
+      <span class="marca-texto">
+        <span class="marca-nome">Z-Lar</span>
+        <span class="marca-sub">Vistoria preventiva residencial</span>
+      </span>
+    </a>
+    <nav aria-label="Menu principal">
+      <ul>
+        <li><a href="index.html">Início</a></li>
+        <li><a href="index.html#como-funciona">Como funciona</a></li>
+        <li><a href="agenda.html">Agendar</a></li>
+        <li><a href="entrar.html" aria-current="page">Área do cliente</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+
+    <div class="faixa-titulo">
+      <p class="sobretitulo">Sua conta</p>
+      <h1>Entrar na área do cliente</h1>
+    </div>
+
+    <section id="entrar" class="cartao-login">
+      <h2>Acesse sua conta</h2>
+      <p>Veja seus agendamentos, baixe os laudos e peça reembolsos.</p>
+      <form action="area-cliente.html" method="post">
+        <p>
+          <label for="email">E-mail</label><br>
+          <input type="email" id="email" name="email" autocomplete="email" required>
+        </p>
+        <p>
+          <label for="senha">Senha</label><br>
+          <input type="password" id="senha" name="senha" autocomplete="current-password" required>
+        </p>
+        <p><a href="#entrar">Esqueci minha senha</a> (disponível em uma próxima fase)</p>
+        <p><button type="submit">Entrar</button></p>
+      </form>
+      <p class="nota nota-convite">Ainda não tem conta? A conta é criada no primeiro agendamento. <a href="agenda.html">Escolha uma data</a> para começar.</p>
+    </section>
+
+  </main>
+
+  <footer>
+    <div class="rodape-colunas">
+      <div>
+        <p class="rodape-marca"><img src="img/logo-z-lar.svg" alt="" width="36" height="36"> Z-Lar</p>
+        <p>Vistoria preventiva de casas e apartamentos em Jundiaí (SP).</p>
+      </div>
+      <div>
+        <p class="rodape-titulo">Navegação</p>
+        <ul>
+          <li><a href="index.html#como-funciona">Como funciona</a></li>
+          <li><a href="agenda.html">Agendar vistoria</a></li>
+          <li><a href="entrar.html">Área do cliente</a></li>
+          <li><a href="index.html#privacidade">Política de privacidade</a></li>
+          <li><a href="admin-login.html">Acesso da equipe</a></li>
+        </ul>
+      </div>
+      <div>
+        <p class="rodape-titulo">Contato</p>
+        <p>contato@z-lar.com.br<br>(11) 0000-0000<br>Segunda a sexta, das 8h às 18h</p>
+      </div>
+    </div>
+    <p class="rodape-final"><small>Empresa fictícia criada para o projeto do curso Fullstack.IA (JYNX).</small></p>
+  </footer>
+
+</body>
+</html>

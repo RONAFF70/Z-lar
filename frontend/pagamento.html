@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<!--
+  Z-Lar | Pagamento (pagamento.html)
+  Mostra o PIX de R$ 500,00 e o prazo de 2 horas para pagar.
+  Fase 1: o QR Code e o código são de exemplo. A confirmação automática vem com o backend.
+-->
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pagamento por PIX | Z-Lar</title>
+  <meta name="description" content="Pague a vistoria preventiva Z-Lar por PIX para confirmar o seu agendamento.">
+  <link rel="icon" href="img/logo-z-lar.svg" type="image/svg+xml">
+  <!-- Estilos: primeiro o comum a todas as páginas, depois o desta página -->
+  <link rel="stylesheet" href="css/comum.css">
+  <link rel="stylesheet" href="css/pagamento.css">
+  <!-- JavaScript: "defer" executa depois que a página carrega -->
+  <script src="js/comum.js" defer></script>
+  <script src="js/pagamento.js" defer></script>
+</head>
+<body>
+
+  <header>
+    <a href="index.html" class="marca">
+      <img src="img/logo-z-lar.svg" alt="" width="48" height="48">
+      <span class="marca-texto">
+        <span class="marca-nome">Z-Lar</span>
+        <span class="marca-sub">Vistoria preventiva residencial</span>
+      </span>
+    </a>
+    <nav aria-label="Menu principal">
+      <ul>
+        <li><a href="index.html">Início</a></li>
+        <li><a href="index.html#como-funciona">Como funciona</a></li>
+        <li><a href="agenda.html">Agendar</a></li>
+        <li><a href="entrar.html">Área do cliente</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+
+    <div class="faixa-titulo">
+      <p class="sobretitulo">Agendamento | etapa 4 de 4</p>
+      <h1>Pagamento por PIX</h1>
+    </div>
+
+    <section id="resumo">
+      <h2>Resumo do agendamento</h2>
+      <ul>
+        <li><strong>Data:</strong> <span class="data-escolhida">terça-feira, 15 de dezembro de 2026</span>, das 9h às 17h</li>
+        <li><strong>Imóvel:</strong> Rua Exemplo, 120, Centro, Jundiaí (SP)</li>
+        <li><strong>Valor:</strong> R$ 500,00</li>
+      </ul>
+    </section>
+
+    <section id="aviso-prazo">
+      <h2>Prazo para pagamento</h2>
+      <p><strong>Você tem 2 horas para pagar.</strong> Depois desse prazo, o agendamento é cancelado e a vaga é liberada para outros clientes.</p>
+    </section>
+
+    <section id="pix">
+      <h2>Pague com o QR Code ou com o código</h2>
+      <p><img src="img/qr-code.png" alt="QR Code de exemplo para pagamento por PIX" width="200" height="200"></p>
+      <p>
+        <label for="codigo-pix">PIX copia e cola (código de exemplo)</label><br>
+        <textarea id="codigo-pix" rows="4" cols="40" readonly>00020126580014BR.GOV.BCB.PIX0136codigo-ficticio-z-lar-exemplo520400005303986540650000.005802BR5905ZLAR6007JUNDIAI6304ABCD</textarea>
+      </p>
+      <p>Abra o aplicativo do seu banco, escolha pagar com PIX e leia o QR Code ou cole o código.</p>
+    </section>
+
+    <section id="concluir">
+      <h2>Já pagou?</h2>
+      <p>Assim que o pagamento for aprovado, o agendamento aparece como confirmado na área do cliente.</p>
+      <p><a href="area-cliente.html" class="botao">Já fiz o pagamento</a></p>
+    </section>
+
+  </main>
+
+  <footer>
+    <div class="rodape-colunas">
+      <div>
+        <p class="rodape-marca"><img src="img/logo-z-lar.svg" alt="" width="36" height="36"> Z-Lar</p>
+        <p>Vistoria preventiva de casas e apartamentos em Jundiaí (SP).</p>
+      </div>
+      <div>
+        <p class="rodape-titulo">Navegação</p>
+        <ul>
+          <li><a href="index.html#como-funciona">Como funciona</a></li>
+          <li><a href="agenda.html">Agendar vistoria</a></li>
+          <li><a href="entrar.html">Área do cliente</a></li>
+          <li><a href="index.html#privacidade">Política de privacidade</a></li>
+          <li><a href="admin-login.html">Acesso da equipe</a></li>
+        </ul>
+      </div>
+      <div>
+        <p class="rodape-titulo">Contato</p>
+        <p>contato@z-lar.com.br<br>(11) 0000-0000<br>Segunda a sexta, das 8h às 18h</p>
+      </div>
+    </div>
+    <p class="rodape-final"><small>Empresa fictícia criada para o projeto do curso Fullstack.IA (JYNX).</small></p>
+  </footer>
+
+</body>
+</html>

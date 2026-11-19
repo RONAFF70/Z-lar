@@ -1,0 +1,718 @@
+/*
+  Z-Lar | comum.css
+  Estilos usados em 2 ou mais páginas: design system, base, cabeçalho,
+  faixa de título, cards, botões, avisos, formulários, tabelas e rodapé.
+  Todas as páginas carregam este arquivo primeiro.
+*/
+
+/* 1. Design system ------------------------------------------------------- */
+
+:root {
+  /* Cores: azul-petróleo transmite confiança técnica; laranja destaca ações e avisos */
+  --cor-primaria: #0f4c5c;          /* azul-petróleo */
+  --cor-primaria-escura: #0a3540;
+  --cor-primaria-clara: #e6f0f2;
+  --cor-destaque: #c2410c;          /* laranja escuro: contraste AA com texto branco */
+  --cor-destaque-escura: #9a3412;
+  --cor-destaque-clara: #fff4ec;
+  --cor-destaque-viva: #fdba74;     /* laranja claro: só sobre fundos escuros */
+  --cor-texto: #1f2933;
+  --cor-texto-suave: #52606d;
+  --cor-fundo: #f7f9fa;
+  --cor-superficie: #ffffff;
+  --cor-borda: #d9e2ec;
+  --cor-dourado: #d4af37;           /* dourado do nome da marca */
+  --cor-alerta: #b91c1c;            /* vermelho dos avisos importantes: contraste AA sobre branco e cinza-claro */
+  --dourado-degrade: linear-gradient(180deg, #f8e7a1 0%, #e2c160 45%, #c49a2c 100%);
+
+  /* Tipografia: fontes do sistema no texto; Poppins só no nome da marca */
+  --fonte: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  --fonte-marca: "Poppins", var(--fonte);
+  --texto-base: 1rem;               /* 16 px */
+  --texto-pequeno: 0.875rem;
+  --titulo-1: 1.875rem;
+  --titulo-2: 1.5rem;
+  --titulo-3: 1.125rem;
+
+  /* Espaçamento: escala de 8 px */
+  --espaco-1: 0.25rem;  /* 4 px */
+  --espaco-2: 0.5rem;   /* 8 px */
+  --espaco-3: 1rem;     /* 16 px */
+  --espaco-4: 1.5rem;   /* 24 px */
+  --espaco-5: 2rem;     /* 32 px */
+  --espaco-6: 3rem;     /* 48 px */
+  --espaco-7: 4rem;     /* 64 px */
+
+  --raio: 8px;
+  --sombra: 0 2px 8px rgba(15, 76, 92, 0.08);
+  --largura-maxima: 1080px;
+  /* Recuo lateral que centraliza o conteúdo sem precisar de uma div extra */
+  --recuo-lateral: max(var(--espaco-3), calc((100% - var(--largura-maxima)) / 2));
+}
+
+/* 2. Base e marca d'água ------------------------------------------------- */
+
+/*
+  Fonte da marca (Poppins), guardada na pasta fontes/ do próprio site.
+  Assim ela funciona mesmo sem internet, por exemplo na apresentação.
+*/
+@font-face {
+  font-family: "Poppins";
+  src: url("../fontes/poppins-bold.woff") format("woff");
+  font-weight: 700;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Poppins";
+  src: url("../fontes/poppins-medium.woff") format("woff");
+  font-weight: 500;
+  font-display: swap;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  font-family: var(--fonte);
+  font-size: var(--texto-base);
+  line-height: 1.6;
+  color: var(--cor-texto);
+  background-color: var(--cor-fundo);
+  /* Marca d'água: planta baixa bem suave, fixa no fundo de todas as páginas */
+  background-image: url("../img/planta-escura.svg");
+  background-repeat: no-repeat;
+  background-position: right -120px bottom -80px;
+  background-size: 640px;
+  background-attachment: fixed;
+}
+
+h1,
+h2,
+h3 {
+  line-height: 1.25;
+  color: var(--cor-primaria-escura);
+}
+
+h1 {
+  font-size: var(--titulo-1);
+  margin: 0 0 var(--espaco-3);
+}
+
+h2 {
+  font-size: var(--titulo-2);
+  margin: 0 0 var(--espaco-3);
+}
+
+h3 {
+  font-size: var(--titulo-3);
+  margin: var(--espaco-4) 0 var(--espaco-2);
+}
+
+p {
+  margin: 0 0 var(--espaco-3);
+}
+
+a {
+  color: var(--cor-primaria);
+}
+
+a:hover {
+  color: var(--cor-destaque);
+}
+
+/* Contorno visível para quem navega pelo teclado */
+a:focus-visible,
+button:focus-visible,
+summary:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 3px solid var(--cor-destaque);
+  outline-offset: 2px;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+}
+
+ul,
+ol {
+  padding-left: var(--espaco-4);
+  margin: 0 0 var(--espaco-3);
+}
+
+li {
+  margin-bottom: var(--espaco-2);
+}
+
+small {
+  color: var(--cor-texto-suave);
+}
+
+/* Palavra destacada dentro de um título */
+.destaque {
+  color: var(--cor-destaque);
+}
+
+/* Texto pequeno em maiúsculas acima dos títulos */
+.sobretitulo {
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--cor-destaque);
+  margin-bottom: var(--espaco-2);
+}
+
+/* 3. Cabeçalho e menu ---------------------------------------------------- */
+
+header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background-color: var(--cor-primaria-escura);
+  color: #ffffff;
+  padding: var(--espaco-3);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+}
+
+/* Logotipo e nome da empresa */
+.marca {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--espaco-3);
+  color: #ffffff;
+  text-decoration: none;
+  margin-bottom: var(--espaco-2);
+}
+
+.marca:hover {
+  color: #ffffff;
+}
+
+.marca img {
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  /* Contorno sutil para o logo se destacar do fundo escuro do cabeçalho */
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.25);
+}
+
+.marca-texto {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.1;
+}
+
+.marca-nome {
+  font-family: var(--fonte-marca);
+  font-size: 1.75rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  /* Cor de reserva, caso o navegador não aceite texto com degradê */
+  color: var(--cor-dourado);
+  /* Texto dourado com degradê: o fundo é recortado no formato das letras */
+  background-image: var(--dourado-degrade);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.marca-sub {
+  font-family: var(--fonte-marca);
+  font-weight: 500;
+  font-size: 0.6875rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: #c9d6dc;
+  margin-top: 4px;
+  padding-top: 4px;
+  /* Filete dourado entre o nome e a descrição */
+  border-top: 1px solid rgba(212, 175, 55, 0.45);
+}
+
+header nav ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--espaco-2) var(--espaco-4);
+}
+
+header nav li {
+  margin: 0;
+}
+
+header nav a {
+  color: #ffffff;
+  text-decoration: none;
+  font-weight: 600;
+  padding: var(--espaco-1) 0;
+  border-bottom: 2px solid transparent;
+}
+
+header nav a:hover,
+header nav a[aria-current="page"] {
+  color: #ffffff;
+  border-bottom-color: var(--cor-destaque-viva);
+}
+
+/* 4. Estrutura do conteúdo ----------------------------------------------- */
+
+/*
+  As páginas internas usam cartões brancos centralizados.
+  A página inicial usa seções de largura total (.secao, .hero, .chamada).
+*/
+main > section:not(.secao):not(.hero):not(.chamada),
+main > form,
+main > p,
+main > .duas-colunas {
+  max-width: var(--largura-maxima);
+  margin-left: auto;
+  margin-right: auto;
+}
+
+main > p {
+  padding: 0 var(--espaco-3);
+}
+
+/* Parágrafo logo abaixo da faixa de título (ex.: "Data escolhida") */
+.faixa-titulo + p {
+  margin-top: var(--espaco-4);
+}
+
+main > section:not(.secao):not(.hero):not(.chamada),
+main > form > section,
+.duas-colunas > section {
+  background-color: rgba(255, 255, 255, 0.94);
+  border: 1px solid var(--cor-borda);
+  border-radius: var(--raio);
+  box-shadow: var(--sombra);
+  padding: var(--espaco-3);
+  margin-bottom: var(--espaco-4);
+}
+
+main > section:not(.secao):not(.hero):not(.chamada):first-of-type,
+main > form:first-of-type,
+main > .duas-colunas {
+  margin-top: var(--espaco-4);
+}
+
+main > form > section {
+  margin-left: var(--espaco-3);
+  margin-right: var(--espaco-3);
+}
+
+main > form > p {
+  padding: 0 var(--espaco-3);
+}
+
+/* 5. Faixa de título com marca d'água ------------------------------------ */
+
+.hero,
+.faixa-titulo {
+  color: #ffffff;
+  background-color: var(--cor-primaria);
+  padding-left: var(--recuo-lateral);
+  padding-right: var(--recuo-lateral);
+  /*
+  Duas camadas de fundo: a primeira da lista fica por cima.
+  Em cima, a marca d'água clara da planta baixa; embaixo, o degradê azul-petróleo.
+  */
+  background-repeat: no-repeat, no-repeat;
+  background-image:
+  url("../img/planta-clara.svg"),
+  linear-gradient(120deg, var(--cor-primaria-escura) 0%, var(--cor-primaria) 100%);
+  background-position: right -60px center, center;
+  background-size: 520px, cover;
+}
+
+.faixa-titulo .sobretitulo {
+  color: var(--cor-destaque-viva);
+}
+
+.faixa-titulo {
+  padding-top: var(--espaco-5);
+  padding-bottom: var(--espaco-5);
+}
+
+.faixa-titulo h1 {
+  color: #ffffff;
+  margin: 0;
+}
+
+/* 6. Textos de apoio ----------------------------------------------------- */
+
+.nota {
+  margin-top: var(--espaco-4);
+  color: var(--cor-texto-suave);
+  font-size: var(--texto-pequeno);
+}
+
+/* 7. Cards e grades ------------------------------------------------------ */
+
+.grade {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--espaco-3);
+}
+
+.card {
+  background-color: var(--cor-superficie);
+  border: 1px solid var(--cor-borda);
+  border-radius: var(--raio);
+  box-shadow: var(--sombra);
+  padding: var(--espaco-4);
+}
+
+.card h3 {
+  margin-top: 0;
+}
+
+.card p {
+  margin-bottom: 0;
+  color: var(--cor-texto-suave);
+  font-size: var(--texto-pequeno);
+}
+
+/* 8. Botões -------------------------------------------------------------- */
+
+button,
+.botao {
+  display: inline-block;
+  background-color: var(--cor-destaque);
+  color: #ffffff;
+  font-family: inherit;
+  font-size: var(--texto-base);
+  font-weight: 700;
+  text-decoration: none;
+  border: 2px solid transparent;
+  border-radius: var(--raio);
+  padding: 0.875rem var(--espaco-4);
+  cursor: pointer;
+}
+
+button:hover,
+.botao:hover {
+  background-color: var(--cor-destaque-escura);
+  color: #ffffff;
+}
+
+/* Botão desativado (ex.: prazo do PIX encerrado, último mês da agenda) */
+button:disabled,
+button:disabled:hover {
+  background-color: var(--cor-borda);
+  color: var(--cor-texto-suave);
+  cursor: not-allowed;
+}
+
+/* 9. Avisos -------------------------------------------------------------- */
+
+/* O aviso de prazo do pagamento (#aviso-prazo) é uma seção inteira com a mesma aparência */
+.aviso,
+#aviso-prazo {
+  background-color: var(--cor-destaque-clara);
+  border-left: 4px solid var(--cor-destaque);
+  border-radius: var(--raio);
+  padding: var(--espaco-3);
+}
+
+/* 10. Formulários -------------------------------------------------------- */
+
+label {
+  font-weight: 600;
+}
+
+input[type="text"],
+input[type="email"],
+input[type="tel"],
+input[type="password"],
+input[type="date"],
+input[type="file"],
+select,
+textarea {
+  width: 100%;
+  max-width: 28rem;
+  font-family: inherit;
+  font-size: var(--texto-base);
+  color: var(--cor-texto);
+  background-color: var(--cor-superficie);
+  border: 1px solid var(--cor-texto-suave);
+  border-radius: var(--raio);
+  padding: var(--espaco-2) var(--espaco-3);
+  margin-top: var(--espaco-1);
+}
+
+input[readonly],
+textarea[readonly] {
+  background-color: var(--cor-fundo);
+}
+
+input[type="checkbox"],
+input[type="radio"] {
+  width: 1.125rem;
+  height: 1.125rem;
+  margin-right: var(--espaco-2);
+  vertical-align: middle;
+  accent-color: var(--cor-primaria);
+}
+
+/* Rótulo ao lado de caixas de seleção e botões de opção */
+input[type="checkbox"] + label,
+input[type="radio"] + label {
+  font-weight: 400;
+}
+
+/* Campo de senha com o botão de olho dentro (criado por js/comum.js) */
+.campo-senha {
+  position: relative;
+  display: block;
+  max-width: 28rem;
+}
+
+.campo-senha input {
+  padding-right: 3rem;
+}
+
+.botao-olho {
+  position: absolute;
+  right: 4px;
+  top: calc(50% + 2px);
+  transform: translateY(-50%);
+  display: flex;
+  background-color: transparent;
+  color: var(--cor-primaria);
+  border: none;
+  border-radius: 6px;
+  padding: 6px;
+}
+
+.botao-olho:hover {
+  background-color: var(--cor-primaria-clara);
+  color: var(--cor-primaria-escura);
+}
+
+.botao-olho svg {
+  width: 22px;
+  height: 22px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* Mensagens de erro da validação (criadas por js/comum.js) */
+.mensagem-erro {
+  color: var(--cor-destaque-escura);
+  font-size: var(--texto-pequeno);
+  font-weight: 600;
+  margin: var(--espaco-1) 0 0;
+}
+
+.mensagem-erro::before {
+  content: "⚠ ";
+}
+
+input[aria-invalid="true"] {
+  border: 2px solid var(--cor-destaque-escura);
+}
+
+fieldset {
+  border: 1px solid var(--cor-borda);
+  border-radius: var(--raio);
+  padding: var(--espaco-3) var(--espaco-4);
+  margin: 0 0 var(--espaco-4);
+}
+
+legend {
+  font-weight: 700;
+  color: var(--cor-primaria-escura);
+  padding: 0 var(--espaco-2);
+}
+
+/* 11. Tabelas ------------------------------------------------------------ */
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-bottom: var(--espaco-3);
+  font-size: var(--texto-pequeno);
+  background-color: var(--cor-superficie);
+}
+
+/* No celular, tabelas largas rolam para o lado em vez de estourar a tela */
+table:not(.calendario) {
+  display: block;
+  overflow-x: auto;
+}
+
+caption {
+  text-align: left;
+  font-weight: 700;
+  color: var(--cor-primaria-escura);
+  padding-bottom: var(--espaco-2);
+}
+
+th,
+td {
+  border: 1px solid var(--cor-borda);
+  padding: var(--espaco-2);
+  text-align: left;
+  vertical-align: top;
+}
+
+th {
+  background-color: var(--cor-primaria-clara);
+  color: var(--cor-primaria-escura);
+}
+
+/* 12. Rodapé ------------------------------------------------------------- */
+
+footer {
+  background-color: var(--cor-primaria-escura);
+  color: #c9d6dc;
+  padding: var(--espaco-6) var(--recuo-lateral) var(--espaco-4);
+  font-size: var(--texto-pequeno);
+}
+
+.rodape-colunas {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--espaco-4);
+}
+
+.rodape-marca {
+  display: flex;
+  align-items: center;
+  gap: var(--espaco-2);
+  font-family: var(--fonte-marca);
+  font-size: 1.5rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: var(--cor-dourado);
+  margin-bottom: var(--espaco-2);
+}
+
+.rodape-titulo {
+  font-weight: 700;
+  color: #ffffff;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  font-size: 0.75rem;
+}
+
+footer ul {
+  list-style: none;
+  padding: 0;
+}
+
+footer a {
+  color: #ffffff;
+}
+
+footer a:hover {
+  color: var(--cor-destaque-viva);
+}
+
+.rodape-final {
+  border-top: 1px solid rgba(255, 255, 255, 0.15);
+  margin: var(--espaco-4) 0 0;
+  padding-top: var(--espaco-3);
+  text-align: center;
+}
+
+footer small {
+  color: #9fb3bb;
+}
+
+/* 13. Telas maiores (a partir de 768 px) --------------------------------- */
+
+@media (min-width: 768px) {
+  header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: var(--espaco-3) var(--recuo-lateral);
+  }
+
+  .marca {
+    margin-bottom: 0;
+  }
+
+  .marca img {
+    width: 52px;
+    height: 52px;
+    border-radius: 12px;
+  }
+
+  .marca-nome {
+    font-size: 2.125rem;
+  }
+
+  h1 {
+    font-size: 2.25rem;
+  }
+
+  .hero,
+  .faixa-titulo {
+    background-size: 640px, cover;
+    background-position: right 4% center, center;
+  }
+
+  .grade-4 {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .rodape-colunas {
+    grid-template-columns: 2fr 1fr 1fr;
+  }
+
+  /* Duas colunas lado a lado (conta.html e "Por que prevenir") */
+  .duas-colunas {
+    display: flex;
+    gap: var(--espaco-5);
+    align-items: flex-start;
+  }
+
+  .duas-colunas > * {
+    flex: 1;
+  }
+
+  main > section:not(.secao):not(.hero):not(.chamada),
+  main > form > section,
+  .duas-colunas > section {
+    padding: var(--espaco-4);
+  }
+
+  main > .duas-colunas,
+  main > form > section {
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  table {
+    font-size: var(--texto-base);
+  }
+
+  table:not(.calendario) {
+    display: table;
+  }
+}
+
+@media (min-width: 1024px) {
+  .grade-4 {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}

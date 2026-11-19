@@ -1,0 +1,22 @@
+/*
+  Z-Lar | login.css
+  Estilos das telas de login (entrar.html e admin-login.html).
+*/
+
+/* 1. Cartão de login ----------------------------------------------------- */
+
+/*
+  Telas de login (entrar.html e admin-login.html): cartão estreito e centralizado.
+  O seletor repete os :not() da seção 4 de comum.css para ter a mesma força e poder vencer a largura padrão.
+*/
+main > section.cartao-login:not(.secao):not(.hero):not(.chamada) {
+  max-width: 30rem;
+}
+
+/* 2. Convite para quem ainda não tem conta (entrar.html) ----------------- */
+
+/* Um passo acima na escala de texto (de 14 px para 16 px) e em negrito */
+.nota-convite {
+  font-size: var(--texto-base);
+  font-weight: 700;
+}

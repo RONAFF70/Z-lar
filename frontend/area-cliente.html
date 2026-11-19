@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<!--
+  Z-Lar | Área do cliente (area-cliente.html)
+  Mostra os agendamentos, o laudo, os imóveis e o pedido de reembolso do cliente.
+  Fase 1: todos os dados são de exemplo. O login real vem com o backend.
+-->
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Área do cliente | Z-Lar</title>
+  <meta name="description" content="Consulte seus agendamentos, baixe o laudo da vistoria e peça reembolsos na área do cliente Z-Lar.">
+  <link rel="icon" href="img/logo-z-lar.svg" type="image/svg+xml">
+  <!-- Estilos: primeiro o comum a todas as páginas, depois o desta página -->
+  <link rel="stylesheet" href="css/comum.css">
+  <!-- JavaScript: "defer" executa depois que a página carrega -->
+  <script src="js/comum.js" defer></script>
+  <script src="js/area-cliente.js" defer></script>
+</head>
+<body>
+
+  <header>
+    <a href="index.html" class="marca">
+      <img src="img/logo-z-lar.svg" alt="" width="48" height="48">
+      <span class="marca-texto">
+        <span class="marca-nome">Z-Lar</span>
+        <span class="marca-sub">Vistoria preventiva residencial</span>
+      </span>
+    </a>
+    <nav aria-label="Menu principal">
+      <ul>
+        <li><a href="index.html">Início</a></li>
+        <li><a href="index.html#como-funciona">Como funciona</a></li>
+        <li><a href="agenda.html">Agendar</a></li>
+        <li><a href="area-cliente.html" aria-current="page">Área do cliente</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+
+    <div class="faixa-titulo">
+      <p class="sobretitulo">Sua conta</p>
+      <h1>Área do cliente</h1>
+    </div>
+    <p>Olá, <strong>Maria Exemplo da Silva</strong> (CPF ***.456.789-**). <a href="index.html">Sair</a></p>
+
+    <section id="agendamentos">
+      <h2>Meus agendamentos</h2>
+      <table>
+        <caption>Histórico de vistorias</caption>
+        <thead>
+          <tr>
+            <th scope="col">Data</th>
+            <th scope="col">Imóvel</th>
+            <th scope="col">Profissional</th>
+            <th scope="col">Status</th>
+            <th scope="col">Ações</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>15/12/2026</td>
+            <td>Rua Exemplo, 120, Centro</td>
+            <td>Arq. Ana Fictícia</td>
+            <td>Agendamento confirmado</td>
+            <td><a href="agenda.html">Reagendar</a> | <a href="#reembolso">Cancelar</a></td>
+          </tr>
+          <tr>
+            <td>10/11/2026</td>
+            <td>Avenida Modelo, 45, apto. 32, Vila Exemplo</td>
+            <td>Eng. Carlos Fictício</td>
+            <td>Laudo disponível</td>
+            <td><a href="#laudo">Ver laudo</a></td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section id="laudo">
+      <h2>Laudo da vistoria de 10/11/2026</h2>
+      <p>Imóvel: Avenida Modelo, 45, apto. 32, Vila Exemplo, Jundiaí (SP).</p>
+      <p>O laudo traz o resultado da inspeção das 5 áreas (civil, mecânica, hidráulica, elétrica e automação), os reparos recomendados por prioridade e, se você pediu no agendamento, os parceiros indicados para cada um.</p>
+      <p><a href="arquivos/laudo-exemplo.pdf" download>Baixar laudo em PDF</a></p>
+    </section>
+
+    <section id="imoveis">
+      <h2>Meus imóveis</h2>
+      <ul>
+        <li>Rua Exemplo, 120, Centro, Jundiaí (SP) | Proprietária</li>
+        <li>Avenida Modelo, 45, apto. 32, Vila Exemplo, Jundiaí (SP) | Inquilina</li>
+      </ul>
+    </section>
+
+    <section id="reembolso">
+      <h2>Pedir reembolso</h2>
+      <p>Para pedir o reembolso, o agendamento precisa estar cancelado. O valor é calculado conforme as condições aceitas no agendamento e devolvido por PIX em até 2 dias úteis.</p>
+      <form action="area-cliente.html" method="post">
+        <p>
+          <label for="agendamento-reembolso">Agendamento</label><br>
+          <select id="agendamento-reembolso" name="agendamento" required>
+            <option value="">Selecione</option>
+            <option value="2026-12-15" data-agendado-em="2026-11-10" data-ausencias="0">15/12/2026 | Rua Exemplo, 120</option>
+          </select>
+        </p>
+        <p aria-live="polite">Valor a receber (exemplo): <strong id="valor-reembolso">R$ 500,00</strong> <span id="motivo-valor">(cancelamento em até 7 dias após o agendamento)</span></p>
+        <p>
+          <label for="motivo">Motivo (opcional)</label><br>
+          <textarea id="motivo" name="motivo" rows="3" cols="40"></textarea>
+        </p>
+        <p><button type="submit">Solicitar reembolso</button></p>
+      </form>
+    </section>
+
+  </main>
+
+  <footer>
+    <div class="rodape-colunas">
+      <div>
+        <p class="rodape-marca"><img src="img/logo-z-lar.svg" alt="" width="36" height="36"> Z-Lar</p>
+        <p>Vistoria preventiva de casas e apartamentos em Jundiaí (SP).</p>
+      </div>
+      <div>
+        <p class="rodape-titulo">Navegação</p>
+        <ul>
+          <li><a href="index.html#como-funciona">Como funciona</a></li>
+          <li><a href="agenda.html">Agendar vistoria</a></li>
+          <li><a href="area-cliente.html">Área do cliente</a></li>
+          <li><a href="index.html#privacidade">Política de privacidade</a></li>
+          <li><a href="admin-login.html">Acesso da equipe</a></li>
+        </ul>
+      </div>
+      <div>
+        <p class="rodape-titulo">Contato</p>
+        <p>contato@z-lar.com.br<br>(11) 0000-0000<br>Segunda a sexta, das 8h às 18h</p>
+      </div>
+    </div>
+    <p class="rodape-final"><small>Empresa fictícia criada para o projeto do curso Fullstack.IA (JYNX).</small></p>
+  </footer>
+
+</body>
+</html>

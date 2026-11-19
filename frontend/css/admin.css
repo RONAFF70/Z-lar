@@ -1,0 +1,54 @@
+/*
+  Z-Lar | admin.css
+  Estilos só do painel do administrador (admin.html): indicadores,
+  etiquetas de status, botão pequeno e mensagem de confirmação.
+*/
+
+/* 1. Painel do administrador --------------------------------------------- */
+
+/* Painel do administrador (admin.html) */
+.indicador strong {
+  display: block;
+  font-family: var(--fonte-marca);
+  font-size: 2rem;
+  line-height: 1.2;
+  color: var(--cor-primaria);
+}
+
+/* Etiqueta de situação dentro das tabelas */
+.status {
+  display: inline-block;
+  padding: 2px 10px;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  background-color: var(--cor-primaria-clara);
+  color: var(--cor-primaria-escura);
+  white-space: nowrap;
+}
+
+.status-alerta {
+  background-color: var(--cor-destaque-clara);
+  color: var(--cor-destaque-escura);
+}
+
+/* Botão menor, usado dentro de tabelas */
+.botao-pequeno {
+  padding: 0.375rem 0.75rem;
+  font-size: var(--texto-pequeno);
+}
+
+td form {
+  margin: 0;
+}
+
+/* 2. Mensagem de confirmação das ações (criada pelo js/admin.js) --------- */
+
+.mensagem-sucesso {
+  color: var(--cor-primaria);
+  font-weight: 700;
+}
+
+.mensagem-sucesso::before {
+  content: "✓ ";
+}

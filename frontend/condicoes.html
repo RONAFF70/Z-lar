@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<!--
+  Z-Lar | Imóvel e condições (condicoes.html)
+  O cliente escolhe ou cadastra o imóvel, lê as condições do agendamento e as aceita.
+  Fase 1: o formulário apenas leva à página de pagamento. Nenhum dado é salvo.
+-->
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Imóvel e condições do agendamento | Z-Lar</title>
+  <meta name="description" content="Informe o imóvel a ser vistoriado e confira as condições de cancelamento, reembolso e faltas da vistoria Z-Lar.">
+  <link rel="icon" href="img/logo-z-lar.svg" type="image/svg+xml">
+  <!-- Estilos: primeiro o comum a todas as páginas, depois o desta página -->
+  <link rel="stylesheet" href="css/comum.css">
+  <!-- JavaScript: "defer" executa depois que a página carrega -->
+  <script src="js/comum.js" defer></script>
+  <script src="js/condicoes.js" defer></script>
+</head>
+<body>
+
+  <header>
+    <a href="index.html" class="marca">
+      <img src="img/logo-z-lar.svg" alt="" width="48" height="48">
+      <span class="marca-texto">
+        <span class="marca-nome">Z-Lar</span>
+        <span class="marca-sub">Vistoria preventiva residencial</span>
+      </span>
+    </a>
+    <nav aria-label="Menu principal">
+      <ul>
+        <li><a href="index.html">Início</a></li>
+        <li><a href="index.html#como-funciona">Como funciona</a></li>
+        <li><a href="agenda.html">Agendar</a></li>
+        <li><a href="entrar.html">Área do cliente</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+
+    <div class="faixa-titulo">
+      <p class="sobretitulo">Agendamento | etapa 3 de 4</p>
+      <h1>Imóvel e condições do agendamento</h1>
+    </div>
+    <p>Data escolhida: <strong class="data-escolhida">terça-feira, 15 de dezembro de 2026</strong><span class="data-exemplo"> (exemplo)</span>, das 9h às 17h.</p>
+
+    <form action="pagamento.html" method="post">
+
+      <section id="imovel">
+        <h2>Imóvel a ser vistoriado</h2>
+
+        <fieldset>
+          <legend>Escolha o imóvel</legend>
+          <p>
+            <input type="radio" id="imovel-cadastrado" name="imovel" value="cadastrado" required>
+            <label for="imovel-cadastrado">Rua Exemplo, 120, Centro, Jundiaí (SP)</label>
+          </p>
+          <p>
+            <input type="radio" id="imovel-novo" name="imovel" value="novo">
+            <label for="imovel-novo">Cadastrar um novo imóvel (preencha os campos abaixo)</label>
+          </p>
+        </fieldset>
+
+        <fieldset>
+          <legend>Novo imóvel</legend>
+          <p>
+            <label for="cep">CEP</label><br>
+            <input type="text" id="cep" name="cep" inputmode="numeric" maxlength="9" placeholder="00000-000">
+          </p>
+          <p>
+            <label for="rua">Rua</label><br>
+            <input type="text" id="rua" name="rua">
+          </p>
+          <p>
+            <label for="numero">Número</label><br>
+            <input type="text" id="numero" name="numero">
+          </p>
+          <p>
+            <label for="complemento">Complemento</label><br>
+            <input type="text" id="complemento" name="complemento" placeholder="Apartamento, bloco etc.">
+          </p>
+          <p>
+            <label for="bairro">Bairro</label><br>
+            <input type="text" id="bairro" name="bairro">
+          </p>
+          <p>
+            <label for="cidade">Cidade</label><br>
+            <input type="text" id="cidade" name="cidade" value="Jundiaí" readonly>
+          </p>
+          <p>
+            <label for="uf">UF</label><br>
+            <input type="text" id="uf" name="uf" value="SP" readonly>
+          </p>
+        </fieldset>
+
+        <fieldset>
+          <legend>Você é</legend>
+          <p>
+            <input type="radio" id="vinculo-proprietario" name="vinculo" value="proprietario" required>
+            <label for="vinculo-proprietario">Proprietário</label>
+          </p>
+          <p>
+            <input type="radio" id="vinculo-inquilino" name="vinculo" value="inquilino">
+            <label for="vinculo-inquilino">Inquilino</label>
+          </p>
+        </fieldset>
+      </section>
+
+      <section id="condicoes">
+        <h2>Condições do agendamento</h2>
+
+        <h3>Preço e pagamento</h3>
+        <p>A vistoria custa R$ 500,00, pagos por PIX. Depois de gerado o código, você tem 2 horas para pagar. O agendamento só é confirmado após o pagamento.</p>
+
+        <h3>Dia da vistoria</h3>
+        <p>O profissional chega a partir das 9h, e a vistoria termina até as 17h. Uma pessoa maior de idade precisa estar no imóvel para garantir o acesso a todos os ambientes.</p>
+
+        <h3>Confirmação</h3>
+        <p>3 dias úteis antes da vistoria, você recebe uma mensagem no WhatsApp e tem 24 horas para confirmar ou reagendar. Sem resposta, o agendamento é cancelado e a vaga é liberada. Agendamentos feitos com menos de 3 dias úteis de antecedência já ficam confirmados com o pagamento.</p>
+
+        <h3>Cancelamento e reagendamento</h3>
+        <ul>
+          <li>Você pode cancelar ou reagendar até 3 dias úteis antes da vistoria.</li>
+          <li>O reagendamento não tem custo, mas só pode ser feito 1 vez por agendamento.</li>
+        </ul>
+
+        <h3>Reembolso</h3>
+        <ul>
+          <li>Cancelamento em até 7 dias após o agendamento: reembolso integral (R$ 500,00), mesmo a menos de 3 dias úteis da vistoria, desde que ela ainda não tenha sido realizada, conforme o direito de arrependimento do Código de Defesa do Consumidor.</li>
+          <li>Cancelamento depois de 7 dias: reembolso com taxa de 10% (R$ 450,00).</li>
+          <li>O reembolso é pedido na área do cliente e devolvido por PIX em até 2 dias úteis.</li>
+        </ul>
+
+        <h3>Ausência no dia da vistoria</h3>
+        <ul>
+          <li>1ª ausência: você pode reagendar ou pedir o reembolso com multa de 10% (R$ 450,00). Se você já tiver usado o reagendamento, resta apenas o reembolso.</li>
+          <li>2ª ausência no mesmo agendamento: multa de 20%, sem reagendamento. Você pede o reembolso do saldo (R$ 400,00) e, se quiser, faz um novo agendamento.</li>
+        </ul>
+
+        <h3>Laudo</h3>
+        <p>O laudo fica disponível na área do cliente em até 3 dias úteis após a vistoria. Se você quiser (opção abaixo), ele também indica parceiros para cada reparo. A contratação dos reparos é feita diretamente com os parceiros.</p>
+
+        <!-- Opcional: o cliente escolhe se quer a indicação de parceiros (vem desmarcada) -->
+        <p>
+          <input type="checkbox" id="indicar-parceiros" name="indicar-parceiros" value="sim">
+          <label for="indicar-parceiros">Desejo receber, junto com o laudo técnico, a indicação de empresas parceiras para execução de eventuais serviços necessários</label>
+        </p>
+
+        <p>
+          <input type="checkbox" id="aceite-condicoes" name="aceite-condicoes" required>
+          <label for="aceite-condicoes">Li e aceito as condições do agendamento</label>
+        </p>
+      </section>
+
+      <p><button type="submit">Gerar PIX</button></p>
+
+    </form>
+
+  </main>
+
+  <footer>
+    <div class="rodape-colunas">
+      <div>
+        <p class="rodape-marca"><img src="img/logo-z-lar.svg" alt="" width="36" height="36"> Z-Lar</p>
+        <p>Vistoria preventiva de casas e apartamentos em Jundiaí (SP).</p>
+      </div>
+      <div>
+        <p class="rodape-titulo">Navegação</p>
+        <ul>
+          <li><a href="index.html#como-funciona">Como funciona</a></li>
+          <li><a href="agenda.html">Agendar vistoria</a></li>
+          <li><a href="entrar.html">Área do cliente</a></li>
+          <li><a href="index.html#privacidade">Política de privacidade</a></li>
+          <li><a href="admin-login.html">Acesso da equipe</a></li>
+        </ul>
+      </div>
+      <div>
+        <p class="rodape-titulo">Contato</p>
+        <p>contato@z-lar.com.br<br>(11) 0000-0000<br>Segunda a sexta, das 8h às 18h</p>
+      </div>
+    </div>
+    <p class="rodape-final"><small>Empresa fictícia criada para o projeto do curso Fullstack.IA (JYNX).</small></p>
+  </footer>
+
+</body>
+</html>

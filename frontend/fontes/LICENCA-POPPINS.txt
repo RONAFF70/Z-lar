@@ -1,0 +1,9 @@
+Fonte Poppins (pesos Bold e Medium), usada no nome da marca Z-Lar.
+
+Copyright 2020 The Poppins Project Authors (https://github.com/itfoundry/Poppins)
+
+This Font Software is licensed under the SIL Open Font License, Version 1.1.
+This license is available with a FAQ at: https://openfontlicense.org
+
+Os arquivos desta pasta são versões reduzidas (apenas caracteres latinos)
+da fonte original, para carregar mais rápido no site.

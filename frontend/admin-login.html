@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<!--
+  Z-Lar | Acesso do administrador (admin-login.html)
+  Porta de entrada do painel do administrador (RF34). Não tem link no menu do site.
+  Demonstração: o formulário só leva ao painel; nenhuma senha é verificada.
+  Fase de backend (aula 21): login real, senha criptografada e rota protegida (RNF01, RNF03).
+-->
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- Pede aos buscadores que não mostrem esta página nos resultados -->
+  <meta name="robots" content="noindex, nofollow">
+  <title>Acesso do administrador | Z-Lar</title>
+  <meta name="description" content="Acesso restrito à equipe Z-Lar.">
+  <link rel="icon" href="img/logo-z-lar.svg" type="image/svg+xml">
+  <!-- Estilos: primeiro o comum a todas as páginas, depois o desta página -->
+  <link rel="stylesheet" href="css/comum.css">
+  <link rel="stylesheet" href="css/login.css">
+  <!-- JavaScript: "defer" executa depois que a página carrega -->
+  <script src="js/comum.js" defer></script>
+  <script src="js/login.js" defer></script>
+</head>
+<body>
+
+  <header>
+    <a href="index.html" class="marca">
+      <img src="img/logo-z-lar.svg" alt="" width="48" height="48">
+      <span class="marca-texto">
+        <span class="marca-nome">Z-Lar</span>
+        <span class="marca-sub">Área restrita</span>
+      </span>
+    </a>
+    <nav aria-label="Menu">
+      <ul>
+        <li><a href="index.html">Voltar ao site</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+
+    <div class="faixa-titulo">
+      <p class="sobretitulo">Área restrita | demonstração</p>
+      <h1>Acesso do administrador</h1>
+    </div>
+
+    <p class="aviso"><strong>Tela de demonstração:</strong> nenhuma senha é verificada. Na fase de backend, o acesso ao painel exige usuário e senha cadastrados.</p>
+
+    <section id="acesso" class="cartao-login">
+      <h2>Entrar no painel</h2>
+      <form action="admin.html" method="post">
+        <p>
+          <label for="usuario">E-mail do administrador</label><br>
+          <input type="email" id="usuario" name="usuario" autocomplete="username" required>
+        </p>
+        <p>
+          <label for="senha-admin">Senha</label><br>
+          <input type="password" id="senha-admin" name="senha" autocomplete="current-password" required>
+        </p>
+        <p><button type="submit">Entrar no painel</button></p>
+      </form>
+    </section>
+
+  </main>
+
+  <footer>
+    <p class="rodape-final"><small>Z-Lar | Área restrita (demonstração). Empresa fictícia criada para o projeto do curso Fullstack.IA (JYNX).</small></p>
+  </footer>
+
+</body>
+</html>

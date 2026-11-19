@@ -1,0 +1,64 @@
+/*
+  Z-Lar | agenda.css
+  Estilos só da agenda (agenda.html): o calendário e a navegação entre os meses.
+*/
+
+/* 1. Calendário (agenda.html) -------------------------------------------- */
+
+.calendario th,
+.calendario td {
+  text-align: center;
+  width: 14.28%;
+  height: 4.5rem;
+  vertical-align: middle;
+  padding: 2px;
+  font-size: 0.75rem;
+}
+
+.calendario td a {
+  display: block;
+  height: 100%;
+  padding: var(--espaco-2) var(--espaco-1);
+  border-radius: 4px;
+  background-color: var(--cor-primaria-clara);
+  color: var(--cor-primaria-escura);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.calendario td a:hover {
+  background-color: var(--cor-primaria);
+  color: #ffffff;
+}
+
+.calendario .lotado {
+  background-color: var(--cor-destaque-clara);
+  color: var(--cor-destaque-escura);
+}
+
+/* Fim de semana, feriado e dias fora do prazo de agendamento: sem vaga */
+.calendario .feriado,
+.calendario .fim-de-semana,
+.calendario .indisponivel {
+  background-color: var(--cor-fundo);
+  color: var(--cor-texto-suave);
+}
+
+/* 2. Navegação entre os meses (criada pelo js/agenda.js) ----------------- */
+
+.navegacao-meses {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--espaco-2);
+  margin-bottom: var(--espaco-3);
+}
+
+/* 3. Telas maiores (a partir de 768 px) ---------------------------------- */
+
+@media (min-width: 768px) {
+  .calendario th,
+  .calendario td {
+    padding: var(--espaco-1);
+    font-size: var(--texto-pequeno);
+  }
+}

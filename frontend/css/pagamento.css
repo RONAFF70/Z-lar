@@ -1,0 +1,24 @@
+/*
+  Z-Lar | pagamento.css
+  Estilos usados só na página pagamento.html: contador do prazo e botão de
+  copiar o código PIX (os dois são criados pelo js/pagamento.js).
+*/
+
+/* 1. Contador do prazo --------------------------------------------------- */
+
+.contador-pix {
+  font-size: var(--titulo-3);
+  font-weight: 700;
+  color: var(--cor-destaque-escura);
+  font-variant-numeric: tabular-nums; /* números de mesma largura: o texto não "pula" */
+  margin-bottom: 0;
+}
+
+/* 2. Copiar o código PIX ------------------------------------------------- */
+
+.aviso-copia {
+  display: inline-block;
+  font-size: var(--texto-pequeno);
+  font-weight: 600;
+  color: var(--cor-primaria);
+}

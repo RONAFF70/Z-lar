@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<!--
+  Z-Lar | Painel do administrador (admin.html)
+  Tela de DEMONSTRAÇÃO da área da empresa: agenda do dia, profissionais, faltas,
+  laudos, reembolsos e feriados. Todos os dados são de exemplo.
+  Esta página não tem link no menu do site: abre-se digitando o endereço.
+  Na fase de backend (aula 21), ela passa a exigir login de administrador (RF34, RNF03).
+-->
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- Pede aos buscadores (Google etc.) que não mostrem esta página nos resultados -->
+  <meta name="robots" content="noindex, nofollow">
+  <title>Painel do administrador | Z-Lar</title>
+  <meta name="description" content="Área restrita da equipe Z-Lar para gerenciar a agenda, os laudos e os reembolsos.">
+  <link rel="icon" href="img/logo-z-lar.svg" type="image/svg+xml">
+  <!-- Estilos: primeiro o comum a todas as páginas, depois o desta página -->
+  <link rel="stylesheet" href="css/comum.css">
+  <link rel="stylesheet" href="css/admin.css">
+  <!-- JavaScript: "defer" executa depois que a página carrega -->
+  <script src="js/comum.js" defer></script>
+  <script src="js/admin.js" defer></script>
+</head>
+<body>
+
+  <header>
+    <a href="index.html" class="marca">
+      <img src="img/logo-z-lar.svg" alt="" width="48" height="48">
+      <span class="marca-texto">
+        <span class="marca-nome">Z-Lar</span>
+        <span class="marca-sub">Painel do administrador</span>
+      </span>
+    </a>
+    <nav aria-label="Menu do administrador">
+      <ul>
+        <li><a href="#agenda">Agenda</a></li>
+        <li><a href="#laudos">Laudos</a></li>
+        <li><a href="#reembolsos">Reembolsos</a></li>
+        <li><a href="admin-login.html">Sair</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+
+    <div class="faixa-titulo">
+      <p class="sobretitulo">Área restrita | demonstração</p>
+      <h1>Painel do administrador</h1>
+    </div>
+
+    <p class="aviso"><strong>Tela de demonstração:</strong> o login é simulado no navegador e os dados são de exemplo; as ações aparecem na tela, mas não são salvas. Na fase de backend, só o administrador acessa esta página, com usuário e senha conferidos pelo servidor.</p>
+
+    <!-- 1. Resumo do dia -->
+    <section id="resumo">
+      <h2>Resumo de hoje (terça-feira, 15/12/2026)</h2>
+      <div class="grade grade-4">
+        <article class="card indicador">
+          <strong>2 de 2</strong>
+          <p>vagas ocupadas hoje</p>
+        </article>
+        <article class="card indicador">
+          <strong id="indicador-laudos">1</strong>
+          <p>laudo para enviar</p>
+        </article>
+        <article class="card indicador">
+          <strong id="indicador-reembolsos">1</strong>
+          <p>reembolso pendente</p>
+        </article>
+        <article class="card indicador">
+          <strong>1</strong>
+          <p>confirmação aguardando resposta</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- 2. Agenda do dia e atribuição de profissionais (RF35, RF37) -->
+    <section id="agenda">
+      <h2>Agenda do dia</h2>
+      <table>
+        <caption>Vistorias de 15/12/2026</caption>
+        <thead>
+          <tr>
+            <th scope="col">Vaga</th>
+            <th scope="col">Cliente</th>
+            <th scope="col">Imóvel</th>
+            <th scope="col">Profissional</th>
+            <th scope="col">Status</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>1</td>
+            <td>Maria Exemplo da Silva</td>
+            <td>Rua Exemplo, 120, Centro</td>
+            <td>Arq. Ana Fictícia</td>
+            <td><span class="status">Vistoria confirmada</span></td>
+          </tr>
+          <tr>
+            <td>2</td>
+            <td>João Modelo Souza</td>
+            <td>Rua Ilustrativa, 300, Vila Teste</td>
+            <td>Eng. Carlos Fictício</td>
+            <td><span class="status">Vistoria confirmada</span></td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h3>Atribuir ou substituir profissional</h3>
+      <form action="admin.html" method="post">
+        <p>
+          <label for="vistoria-profissional">Vistoria</label><br>
+          <select id="vistoria-profissional" name="vistoria" required>
+            <option value="">Selecione</option>
+            <option value="vaga-1">Vaga 1 | Maria Exemplo da Silva</option>
+            <option value="vaga-2">Vaga 2 | João Modelo Souza</option>
+          </select>
+        </p>
+        <p>
+          <label for="profissional">Profissional</label><br>
+          <select id="profissional" name="profissional" required>
+            <option value="">Selecione</option>
+            <option value="ana">Arq. Ana Fictícia</option>
+            <option value="carlos">Eng. Carlos Fictício</option>
+            <option value="bruno">Eng. Bruno Substituto (exemplo)</option>
+          </select>
+        </p>
+        <p>Ao salvar, o cliente recebe por e-mail o nome, a foto e parte do RG do profissional (RN31). Em caso de substituição, ele é avisado da troca (RN32).</p>
+        <p><button type="submit">Salvar profissional</button></p>
+      </form>
+    </section>
+
+    <!-- 3. Resultado da visita: realizada ou falta do cliente (RF38) -->
+    <section id="resultado">
+      <h2>Registrar o resultado da visita</h2>
+      <form action="admin.html" method="post">
+        <p>
+          <label for="vistoria-resultado">Vistoria</label><br>
+          <select id="vistoria-resultado" name="vistoria" required>
+            <option value="">Selecione</option>
+            <option value="vaga-1">Vaga 1 | Maria Exemplo da Silva</option>
+            <option value="vaga-2">Vaga 2 | João Modelo Souza</option>
+          </select>
+        </p>
+        <fieldset>
+          <legend>Resultado</legend>
+          <p>
+            <input type="radio" id="resultado-realizada" name="resultado" value="realizada" required>
+            <label for="resultado-realizada">Vistoria realizada</label>
+          </p>
+          <p>
+            <input type="radio" id="resultado-falta" name="resultado" value="falta">
+            <label for="resultado-falta">Cliente ausente: o profissional não pôde atender</label>
+          </p>
+        </fieldset>
+        <p>Na 1ª falta, o cliente pode reagendar ou pedir reembolso com multa de 10%. Na 2ª falta do mesmo agendamento, a multa é de 20% e não há reagendamento (RN26 a RN28).</p>
+        <p><button type="submit">Registrar resultado</button></p>
+      </form>
+    </section>
+
+    <!-- 4. Laudos a enviar (RF39) -->
+    <section id="laudos">
+      <h2>Laudos a enviar</h2>
+      <table>
+        <caption>Prazo: até 3 dias úteis após a vistoria (RN09)</caption>
+        <thead>
+          <tr>
+            <th scope="col">Vistoria</th>
+            <th scope="col">Cliente</th>
+            <th scope="col">Profissional</th>
+            <th scope="col">Prazo</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>14/12/2026</td>
+            <td>Paula Amostra Lima</td>
+            <td>Eng. Carlos Fictício</td>
+            <td><span class="status status-alerta">Vence em 17/12</span></td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h3>Enviar laudo</h3>
+      <form action="admin.html" method="post">
+        <p>
+          <label for="vistoria-laudo">Vistoria</label><br>
+          <select id="vistoria-laudo" name="vistoria" required>
+            <option value="">Selecione</option>
+            <option value="2026-12-14">14/12/2026 | Paula Amostra Lima</option>
+          </select>
+        </p>
+        <p>
+          <label for="arquivo-laudo">Arquivo do laudo (PDF)</label><br>
+          <input type="file" id="arquivo-laudo" name="laudo" accept=".pdf" required>
+        </p>
+        <p>
+          <label for="parceiros">Parceiros indicados (só se o cliente pediu no agendamento)</label><br>
+          <textarea id="parceiros" name="parceiros" rows="3" cols="40" placeholder="Ex.: Hidráulica: Hidro Exemplo Serviços, (11) 0000-0001"></textarea>
+        </p>
+        <p>Ao enviar, o laudo aparece na área do cliente e ele recebe um aviso (RF33).</p>
+        <p><button type="submit">Enviar laudo</button></p>
+      </form>
+    </section>
+
+    <!-- 5. Reembolsos (RF41) -->
+    <section id="reembolsos">
+      <h2>Pedidos de reembolso</h2>
+      <table>
+        <caption>Devolução por PIX em até 2 dias úteis após o pedido (RN34)</caption>
+        <thead>
+          <tr>
+            <th scope="col">Cliente</th>
+            <th scope="col">Agendamento</th>
+            <th scope="col">Motivo</th>
+            <th scope="col">Valor</th>
+            <th scope="col">Prazo</th>
+            <th scope="col">Ação</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Roberto Teste Alves</td>
+            <td>22/12/2026</td>
+            <td>Cancelamento em até 7 dias</td>
+            <td>R$ 500,00</td>
+            <td><span class="status status-alerta">Vence em 16/12</span></td>
+            <td>
+              <form action="admin.html" method="post">
+                <button type="submit" class="botao-pequeno">Marcar como pago</button>
+              </form>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- 6. Profissionais e feriados (RF36, RF40) -->
+    <section id="cadastros">
+      <h2>Profissionais e feriados</h2>
+
+      <h3>Profissionais</h3>
+      <ul>
+        <li>Eng. Carlos Fictício | Engenharia civil</li>
+        <li>Arq. Ana Fictícia | Arquitetura</li>
+        <li>Eng. Bruno Substituto (exemplo) | Substituto</li>
+      </ul>
+
+      <h3>Feriados cadastrados</h3>
+      <ul id="lista-feriados">
+        <li>20/11/2026 | Dia da Consciência Negra (nacional)</li>
+        <li>24/12/2026 | Véspera de Natal (ponto facultativo)</li>
+        <li>25/12/2026 | Natal (nacional)</li>
+        <li>31/12/2026 | Véspera de Ano-Novo (ponto facultativo)</li>
+        <li>01/01/2027 | Confraternização Universal (nacional)</li>
+      </ul>
+
+      <h3>Cadastrar feriado</h3>
+      <form action="admin.html" method="post">
+        <p>
+          <label for="data-feriado">Data</label><br>
+          <input type="date" id="data-feriado" name="data" required>
+        </p>
+        <p>
+          <label for="nome-feriado">Nome do feriado</label><br>
+          <input type="text" id="nome-feriado" name="nome" required>
+        </p>
+        <p><button type="submit">Cadastrar feriado</button></p>
+      </form>
+    </section>
+
+  </main>
+
+  <footer>
+    <p class="rodape-final"><small>Z-Lar | Painel do administrador (demonstração). Empresa fictícia criada para o projeto do curso Fullstack.IA (JYNX).</small></p>
+  </footer>
+
+</body>
+</html>

@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<!--
+  Z-Lar | Agenda (agenda.html)
+  Mostra um calendário de exemplo com as vagas de cada dia útil.
+  Fase 1: o calendário é fixo. Na fase de JavaScript, ele será gerado com as datas reais.
+-->
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Agenda | Z-Lar</title>
+  <meta name="description" content="Escolha a data da sua vistoria preventiva em Jundiaí. Atendimento em dias úteis, com 2 vagas por dia.">
+  <link rel="icon" href="img/logo-z-lar.svg" type="image/svg+xml">
+  <!-- Estilos: primeiro o comum a todas as páginas, depois o desta página -->
+  <link rel="stylesheet" href="css/comum.css">
+  <link rel="stylesheet" href="css/agenda.css">
+  <!-- JavaScript: "defer" executa depois que a página carrega -->
+  <script src="js/comum.js" defer></script>
+  <script src="js/agenda.js" defer></script>
+</head>
+<body>
+
+  <header>
+    <a href="index.html" class="marca">
+      <img src="img/logo-z-lar.svg" alt="" width="48" height="48">
+      <span class="marca-texto">
+        <span class="marca-nome">Z-Lar</span>
+        <span class="marca-sub">Vistoria preventiva residencial</span>
+      </span>
+    </a>
+    <nav aria-label="Menu principal">
+      <ul>
+        <li><a href="index.html">Início</a></li>
+        <li><a href="index.html#como-funciona">Como funciona</a></li>
+        <li><a href="agenda.html" aria-current="page">Agendar</a></li>
+        <li><a href="entrar.html">Área do cliente</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+
+    <div class="faixa-titulo">
+      <p class="sobretitulo">Agendamento | etapa 1 de 4</p>
+      <h1>Escolha a data da vistoria</h1>
+    </div>
+
+    <section id="regras">
+      <h2>Como funciona a agenda</h2>
+      <ul>
+        <li>As vistorias acontecem apenas em dias úteis, das 9h às 17h.</li>
+        <li>A data mais próxima disponível é o dia útil seguinte. Não há agendamento para o próprio dia.</li>
+        <li>A agenda fica aberta para os próximos 60 dias.</li>
+        <li>Cada dia tem 2 vagas. Dias sem vaga aparecem como "Lotado".</li>
+        <li>Sábados, domingos, feriados e pontos facultativos não têm atendimento.</li>
+      </ul>
+    </section>
+
+    <section id="calendario">
+      <h2>Datas disponíveis</h2>
+      <p class="aviso"><strong>Atenção:</strong> a data escolhida fica reservada para você por 15 minutos. Se o PIX não for gerado nesse prazo, ela volta a ficar disponível.</p>
+
+      <table class="calendario">
+        <caption>Dezembro de 2026 (calendário de exemplo)</caption>
+        <thead>
+          <tr>
+            <th scope="col">Dom</th>
+            <th scope="col">Seg</th>
+            <th scope="col">Ter</th>
+            <th scope="col">Qua</th>
+            <th scope="col">Qui</th>
+            <th scope="col">Sex</th>
+            <th scope="col">Sáb</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td></td>
+            <td></td>
+            <td><a href="conta.html">1<br>2 vagas</a></td>
+            <td><a href="conta.html">2<br>1 vaga</a></td>
+            <td class="lotado">3<br>Lotado</td>
+            <td><a href="conta.html">4<br>2 vagas</a></td>
+            <td class="fim-de-semana">5</td>
+          </tr>
+          <tr>
+            <td class="fim-de-semana">6</td>
+            <td><a href="conta.html">7<br>2 vagas</a></td>
+            <td><a href="conta.html">8<br>2 vagas</a></td>
+            <td class="lotado">9<br>Lotado</td>
+            <td><a href="conta.html">10<br>1 vaga</a></td>
+            <td><a href="conta.html">11<br>2 vagas</a></td>
+            <td class="fim-de-semana">12</td>
+          </tr>
+          <tr>
+            <td class="fim-de-semana">13</td>
+            <td><a href="conta.html">14<br>2 vagas</a></td>
+            <td><a href="conta.html">15<br>2 vagas</a></td>
+            <td><a href="conta.html">16<br>1 vaga</a></td>
+            <td><a href="conta.html">17<br>2 vagas</a></td>
+            <td class="lotado">18<br>Lotado</td>
+            <td class="fim-de-semana">19</td>
+          </tr>
+          <tr>
+            <td class="fim-de-semana">20</td>
+            <td><a href="conta.html">21<br>2 vagas</a></td>
+            <td><a href="conta.html">22<br>2 vagas</a></td>
+            <td><a href="conta.html">23<br>2 vagas</a></td>
+            <td class="feriado">24<br>Feriado</td>
+            <td class="feriado">25<br>Feriado</td>
+            <td class="fim-de-semana">26</td>
+          </tr>
+          <tr>
+            <td class="fim-de-semana">27</td>
+            <td><a href="conta.html">28<br>2 vagas</a></td>
+            <td><a href="conta.html">29<br>1 vaga</a></td>
+            <td><a href="conta.html">30<br>2 vagas</a></td>
+            <td class="feriado">31<br>Feriado</td>
+            <td></td>
+            <td></td>
+          </tr>
+        </tbody>
+      </table>
+
+      <p>Clique em um dia com vaga para continuar.</p>
+    </section>
+
+  </main>
+
+  <footer>
+    <div class="rodape-colunas">
+      <div>
+        <p class="rodape-marca"><img src="img/logo-z-lar.svg" alt="" width="36" height="36"> Z-Lar</p>
+        <p>Vistoria preventiva de casas e apartamentos em Jundiaí (SP).</p>
+      </div>
+      <div>
+        <p class="rodape-titulo">Navegação</p>
+        <ul>
+          <li><a href="index.html#como-funciona">Como funciona</a></li>
+          <li><a href="agenda.html">Agendar vistoria</a></li>
+          <li><a href="entrar.html">Área do cliente</a></li>
+          <li><a href="index.html#privacidade">Política de privacidade</a></li>
+          <li><a href="admin-login.html">Acesso da equipe</a></li>
+        </ul>
+      </div>
+      <div>
+        <p class="rodape-titulo">Contato</p>
+        <p>contato@z-lar.com.br<br>(11) 0000-0000<br>Segunda a sexta, das 8h às 18h</p>
+      </div>
+    </div>
+    <p class="rodape-final"><small>Empresa fictícia criada para o projeto do curso Fullstack.IA (JYNX).</small></p>
+  </footer>
+
+</body>
+</html>
