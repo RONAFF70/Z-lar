@@ -12,19 +12,41 @@ A Z-Lar é uma empresa fictícia de Jundiaí (SP). Ela vende uma vistoria preven
 | 2 | CSS (aula 3) | concluída |
 | 3 | Arquitetura, Git e GitHub, design (aulas 5 e 7) | em andamento: mapa de páginas, painel do administrador e telas de login prontos; Git e GitHub em 18/11/2026 |
 | 4 | JavaScript (aulas 9, 11 e 13) | concluída |
-| 5 | React (aula 15) | a fazer |
+| 5 | React (aula 15) | em andamento: site migrado para React em 11/12/2026 |
 | 6 | Backend e banco de dados (aulas 17, 19 e 21) | a fazer |
 | 7 | WhatsApp, PIX e webhooks (aula 23) | a fazer |
 
 ## Pastas
 
-- `frontend/` — o site: as páginas HTML e as pastas `css/`, `js/`, `img/` e `arquivos/`.
+- `frontend/` — o site em React (só React, HTML, CSS e JavaScript, sem outras bibliotecas):
+  - `src/paginas/` — uma página por arquivo (`Inicio.jsx`, `Agenda.jsx`, `Conta.jsx`...)
+  - `src/componentes/` — partes usadas em várias páginas (cabeçalho, rodapé, formulários)
+  - `src/comum/` — funções sem tela (datas, validações, roteador, sessão)
+  - `src/css/` — os estilos, um arquivo por página mais o `comum.css`
+  - `public/` — imagens, fontes e o laudo de exemplo
 - `backend/` — reservada para a fase de banco de dados.
 - `docs/` — documentação e material de referência. Não vai para o site.
+  - `docs/site-html/` — o site da Fase 4, só com HTML, CSS e JavaScript, guardado para consulta.
 
-## Como abrir o site (Fase 1)
+## Como abrir o site (Fase 5, React)
 
-Abra o arquivo `frontend/index.html` no navegador.
+Na primeira vez, dentro da pasta `frontend/`:
+
+```
+npm install
+```
+
+Depois, sempre que for trabalhar:
+
+```
+npm run dev
+```
+
+e abra no navegador o endereço que aparecer (normalmente http://localhost:5173).
+
+Para gerar a versão final do site (pasta `frontend/dist/`): `npm run build`.
+
+O site antigo, sem React, ainda abre direto no navegador: `docs/site-html/index.html`.
 
 ## Documentação
 

@@ -1,0 +1,303 @@
+/*
+  Z-Lar | index.css
+  Estilos só da página inicial (index.html): faixa principal, seções,
+  cards de sinais e de áreas, etapas, perguntas frequentes, faixa final
+  e botão fixo.
+*/
+
+/* 1. Faixa principal (hero) ---------------------------------------------- */
+
+.hero {
+  padding-top: var(--espaco-7);
+  padding-bottom: var(--espaco-7);
+}
+
+.hero h1 {
+  color: #ffffff;
+  font-size: 2.125rem;
+  max-width: 40rem;
+}
+
+.hero .destaque,
+.faixa-escura .destaque,
+.chamada .destaque {
+  color: var(--cor-destaque-viva);
+}
+
+.hero .sobretitulo,
+.faixa-escura .sobretitulo {
+  color: var(--cor-destaque-viva);
+}
+
+.hero-texto {
+  font-size: 1.125rem;
+  max-width: 36rem;
+  color: #dbe7eb;
+}
+
+.hero-acoes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--espaco-3);
+  margin: var(--espaco-4) 0;
+}
+
+.hero-lista {
+  list-style: none;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--espaco-2) var(--espaco-4);
+  color: #dbe7eb;
+  font-size: var(--texto-pequeno);
+}
+
+.hero-lista li::before,
+.lista-check li::before {
+  content: "✓";
+  color: var(--cor-destaque-viva);
+  font-weight: 700;
+  margin-right: var(--espaco-2);
+}
+
+/* 2. Seções da página inicial -------------------------------------------- */
+
+.secao {
+  padding: var(--espaco-6) var(--recuo-lateral);
+}
+
+.secao-clara {
+  background-color: rgba(230, 240, 242, 0.85);
+}
+
+.secao h2,
+.chamada h2 {
+  font-size: 1.75rem;
+}
+
+.secao-intro {
+  max-width: 44rem;
+  color: var(--cor-texto-suave);
+  margin-bottom: var(--espaco-5);
+}
+
+/* Seção de fundo escuro ("Por que prevenir") */
+.faixa-escura {
+  background-color: var(--cor-primaria-escura);
+  color: #dbe7eb;
+}
+
+.faixa-escura h2 {
+  color: #ffffff;
+}
+
+.lista-check {
+  list-style: none;
+  padding: var(--espaco-4);
+  background-color: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: var(--raio);
+}
+
+.lista-check li {
+  margin-bottom: var(--espaco-3);
+}
+
+/* Faixa final de chamada */
+.chamada {
+  text-align: center;
+  color: #ffffff;
+  background-color: var(--cor-destaque-escura);
+  padding: var(--espaco-6) var(--recuo-lateral);
+}
+
+.chamada h2 {
+  color: #ffffff;
+}
+
+.chamada .botao {
+  background-color: #ffffff;
+  color: var(--cor-destaque-escura);
+}
+
+.chamada .botao:hover {
+  background-color: var(--cor-destaque-clara);
+  color: var(--cor-destaque-escura);
+}
+
+/* 3. Cards de sinais e de áreas ------------------------------------------ */
+
+/* Card de sinal de alerta: faixa laranja à esquerda */
+.card-alerta {
+  border-left: 4px solid var(--cor-destaque);
+}
+
+/* Card com ícone */
+.card-icone {
+  text-align: center;
+}
+
+.icone {
+  width: 48px;
+  height: 48px;
+  padding: 10px;
+  border-radius: 50%;
+  background-color: var(--cor-primaria-clara);
+  fill: none;
+  stroke: var(--cor-primaria);
+  stroke-width: 1.75;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.card-icone h3 {
+  margin-top: var(--espaco-3);
+}
+
+/* 4. Etapas numeradas ---------------------------------------------------- */
+
+.etapas {
+  list-style: none;
+  padding: 0;
+  counter-reset: etapa;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--espaco-3);
+}
+
+.etapas li {
+  counter-increment: etapa;
+  position: relative;
+  margin: 0;
+  background-color: var(--cor-superficie);
+  border: 1px solid var(--cor-borda);
+  border-radius: var(--raio);
+  box-shadow: var(--sombra);
+  padding: var(--espaco-4);
+  padding-top: var(--espaco-6);
+}
+
+/* O número de cada etapa é gerado pelo próprio CSS */
+.etapas li::before {
+  content: counter(etapa, decimal-leading-zero);
+  position: absolute;
+  top: var(--espaco-3);
+  left: var(--espaco-4);
+  font-size: 1.5rem;
+  font-weight: 800;
+  color: var(--cor-destaque);
+}
+
+.etapas h3 {
+  margin-top: 0;
+}
+
+/* Aviso importante abaixo das etapas: vermelho e negrito */
+.nota-alerta {
+  color: var(--cor-alerta);
+  font-weight: 700;
+}
+
+.etapas p {
+  margin: 0;
+  color: var(--cor-texto-suave);
+  font-size: var(--texto-pequeno);
+}
+
+/* 5. Perguntas frequentes ------------------------------------------------ */
+
+.perguntas {
+  max-width: 48rem;
+}
+
+details {
+  background-color: var(--cor-superficie);
+  border: 1px solid var(--cor-borda);
+  border-radius: var(--raio);
+  margin-bottom: var(--espaco-2);
+}
+
+summary {
+  cursor: pointer;
+  font-weight: 700;
+  color: var(--cor-primaria-escura);
+  padding: var(--espaco-3) var(--espaco-4);
+}
+
+details[open] summary {
+  border-bottom: 1px solid var(--cor-borda);
+}
+
+details p {
+  margin: 0;
+  padding: var(--espaco-3) var(--espaco-4);
+  color: var(--cor-texto-suave);
+}
+
+/* 6. Botões da página inicial -------------------------------------------- */
+
+/* Botão de contorno, para fundos escuros */
+.botao-secundario {
+  background-color: transparent;
+  border-color: rgba(255, 255, 255, 0.7);
+}
+
+.botao-secundario:hover {
+  background-color: rgba(255, 255, 255, 0.12);
+}
+
+/* Botão fixo no canto inferior da tela */
+.botao-flutuante {
+  position: fixed;
+  right: var(--espaco-3);
+  bottom: var(--espaco-3);
+  z-index: 20;
+  background-color: var(--cor-destaque);
+  color: #ffffff;
+  font-weight: 700;
+  text-decoration: none;
+  border-radius: 999px;
+  padding: 0.75rem 1.25rem;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25);
+}
+
+.botao-flutuante:hover {
+  background-color: var(--cor-destaque-escura);
+  color: #ffffff;
+}
+
+/* 7. Telas maiores (a partir de 768 px) ---------------------------------- */
+
+@media (min-width: 768px) {
+  .hero h1 {
+    font-size: 3rem;
+  }
+
+  .secao {
+    padding-top: var(--espaco-7);
+    padding-bottom: var(--espaco-7);
+  }
+
+  .secao h2,
+  .chamada h2 {
+    font-size: 2.125rem;
+  }
+
+  .grade-3 {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .grade-5 {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .etapas {
+    grid-template-columns: repeat(5, 1fr);
+  }
+}
+
+@media (min-width: 1024px) {
+  .grade-5 {
+    grid-template-columns: repeat(5, 1fr);
+  }
+}
